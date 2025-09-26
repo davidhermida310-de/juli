@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños Juliana 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 20px;
+      text-shadow: 2px 2px 5px #ff007f;
+    }
+
+    .mensaje {
+      font-size: 1.5em;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.6;
+      background: rgba(255, 0, 100, 0.3);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255, 0, 150, 0.5);
+    }
+
+    .corazones {
+      font-size: 2em;
+    }
+
+    /* Gatito */
+    .gatito {
+      font-family: monospace;
+      white-space: pre;
+      font-size: 18px;
+      display: inline-block;
+      margin-top: 20px;
+      animation: wave 1s infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    /* Confeti */
+    .confeti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    /* Botón de música */
+    #playBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      background: #ff007f;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    #playBtn:hover {
+      background: #ff3399;
+    }
+
+    /* Estilo festivo cuando la música suena */
+    .playing {
+      background: linear-gradient(45deg, #ff007f, #ffcc00, #ff6600, #ff3399);
+      background-size: 400% 400%;
+      animation: colores 3s infinite, brillo 1s infinite alternate;
+      color: #fff;
+    }
+
+    @keyframes colores {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes brillo {
+      from { box-shadow: 0 0 10px #fff; }
+      to { box-shadow: 0 0 30px #fff; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂🥳 ¡Feliz Cumpleaños Juliana! 🥳🎂</h1>
+  <div class="mensaje" id="mensaje"></div>
+  
+  <div class="gatito">
+  /\_/\  
+ ( o.o ) 🎉🎂  
+  > ^ <  🥳✨
+  </div>
+
+  <div class="corazones">❤❤❤❤❤</div>
+
+  <!-- Botón para reproducir música -->
+  <button id="playBtn">💖 Te dedico esta canción 💖</button>
+
+  <!-- Audio -->
+  <audio id="audio" loop>
+    <source src="cumple.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    // Mensaje animado letra por letra
+    const texto = "Feliz cumpleaños Juliana 🎉✨. A pesar de no estar hoy presente, llevo poco tiempo conociéndote y me doy cuenta que eres una chica maravillosa. 💖✨ FELIZ DÍA 🥳💖";
+    let i = 0;
+    function escribir() {
+      if (i < texto.length) {
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 60);
+      }
+    }
+    escribir();
+
+    // Confeti animado
+    function crearConfeti() {
+      const confeti = document.createElement("div");
+      confeti.classList.add("confeti");
+      confeti.style.left = Math.random() * window.innerWidth + "px";
+      confeti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confeti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(confeti);
+
+      setTimeout(() => confeti.remove(), 5000);
+    }
+    setInterval(crearConfeti, 200);
+
+    // Control Play/Pause con animación festiva
+    const audio = document.getElementById("audio");
+    const btn = document.getElementById("playBtn");
+    let isPlaying = false;
+
+    btn.addEventListener("click", () => {
+      if (!isPlaying) {
+        audio.play();
+        btn.innerText = "⏸️ Pausar canción";
+        btn.classList.add("playing");
+        isPlaying = true;
+      } else {
+        audio.pause();
+        btn.innerText = "▶️ Reanudar canción";
+        btn.classList.remove("playing");
+        isPlaying = false;
+      }
+    });
+  </script>
+</body>
+</html>
